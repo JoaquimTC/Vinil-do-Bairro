@@ -1,6 +1,24 @@
-# Biblioteca UI com Tailwind CSS
+# Vinil do Bairro · Biblioteca UI com Tailwind CSS
 
 Biblioteca de componentes React reutilizáveis (**Button**, **Badge**, **Input**, **Card** e **Alert**), estilizados só com Tailwind CSS. As variações visuais vêm de props.
+
+Para mostrar os componentes funcionando juntos, a página de demonstração é a vitrine da **Vinil do Bairro**, uma loja fictícia de discos usados. O visual imita um cartaz de rua: cores fortes, contorno preto grosso e sombra "dura", como um adesivo colado. Nos cards, o disco gira quando você clica em **Ouvir prévia**.
+
+### Identidade visual
+
+As cores e as sombras foram registradas como tokens no `tailwind.config.js`, então viram classes como `bg-cobalto` e `shadow-duro`:
+
+| Token | Cor | Uso |
+|---|---|---|
+| `cobalto` | `#2D3DF5` | topo da página, botão primary |
+| `gema` | `#FFD23F` | título, botão secondary, card em destaque, warning |
+| `chiclete` | `#FF5FA2` | adesivo do topo, anel de foco |
+| `folha` | `#1FBF75` | success |
+| `tomate` | `#F2412C` | danger e error |
+| `lilas` | `#ECE8FF` | fundo da página |
+| `tinta` | `#000000` | contornos, sombras e texto |
+
+A fonte é a [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque), carregada pelo Google Fonts no `index.html`. As animações respeitam a preferência de "reduzir movimento" do sistema (`motion-safe:`).
 
 Feita com **React + Vite + Tailwind CSS v3**. Usa `clsx` para juntar as classes dinâmicas.
 
@@ -24,10 +42,10 @@ src/
 │   ├── Card.jsx     # refatorado para usar só classes do Tailwind
 │   ├── Input.jsx
 │   └── index.js     # exporta todos os componentes
-├── App.jsx          # página de demonstração com todos os componentes
-├── index.css        # diretivas @tailwind
+├── App.jsx          # vitrine da Vinil do Bairro com todos os componentes
+├── index.css        # diretivas @tailwind + estilo base do body
 └── main.jsx         # importa o index.css
-tailwind.config.js   # content aponta para ./src/**/*
+tailwind.config.js   # content aponta para ./src/**/* + cores, fonte e sombras
 postcss.config.js
 ```
 
@@ -58,7 +76,7 @@ export default {
 
 O `index.css` é importado no `main.jsx` com `import './index.css'`.
 
-O formulário da página de demonstração também valida os dados: o nome precisa de pelo menos 3 caracteres e o e-mail precisa ter um formato válido. Os erros aparecem no próprio `Input` através da prop `error` e somem quando a pessoa volta a digitar no campo.
+O formulário "Avise quando chegar disco novo" valida os dados: o nome precisa de pelo menos 3 caracteres e o e-mail precisa ter um formato válido. Os erros aparecem no próprio `Input` através da prop `error` e somem quando a pessoa volta a digitar no campo.
 
 ## Parte 2 – Componentes
 
@@ -66,11 +84,11 @@ Cada componente guarda as variações num objeto (`variants`) e escolhe as class
 
 ```jsx
 const variants = {
-  primary: 'bg-blue-600 text-white hover:bg-blue-700',
-  danger:  'bg-red-600 text-white hover:bg-red-700',
+  primary: 'bg-cobalto text-white',
+  danger:  'bg-tomate text-white',
 }
 
-<button className={clsx('rounded-lg px-4', variants[variant])} />
+<button className={clsx('rounded-xl border-2 border-tinta shadow-duro', variants[variant])} />
 ```
 
 Usar nomes de classe completos, em vez de montar `bg-${cor}-500`, garante que o Tailwind encontre as classes ao ler o código. Classes montadas por template literal não aparecem inteiras no código-fonte e acabam ficando fora do CSS final.
@@ -80,7 +98,7 @@ Usar nomes de classe completos, em vez de montar `bg-${cor}-500`, garante que o 
 | `Button` | `variant` (`primary`, `secondary`, `success`, `danger`, `outline`), `size` (`sm`, `md`, `lg`), `fullWidth`, `disabled` |
 | `Badge` | `variant` (`default`, `primary`, `success`, `warning`, `danger`), `rounded` |
 | `Input` | `label`, `helperText`, `error`, `size` e qualquer prop nativa de `<input>` |
-| `Card` | `title`, `subtitle`, `image`, `footer`, `variant` (`default`, `elevated`, `highlight`) |
+| `Card` | `title`, `subtitle`, `image` (URL) ou `media` (qualquer elemento, como o disco), `footer`, `variant` (`default`, `elevated`, `highlight`) |
 | `Alert` | `variant` (`success`, `error`, `warning`), `title`, `onClose` |
 
 Exemplo:
@@ -98,12 +116,12 @@ import { Button, Badge, Input, Card, Alert } from './components'
 ## Parte 3 – Desafio: componente Alert
 
 ```jsx
-<Alert variant="success">Seu perfil foi atualizado.</Alert>
-<Alert variant="error">Não conseguimos salvar as alterações.</Alert>
-<Alert variant="warning">Sua assinatura vence em 3 dias.</Alert>
+<Alert variant="success">Pedido confirmado. O disco sai amanhã.</Alert>
+<Alert variant="error">Não conseguimos processar o pagamento.</Alert>
+<Alert variant="warning">Esse disco tem um risco leve no lado B.</Alert>
 ```
 
-A cor de fundo, da borda e do texto, o ícone e o título padrão mudam conforme a prop `variant`. Com a prop `onClose`, o alerta ganha um botão de fechar.
+A cor de fundo e do texto, o ícone e o título padrão mudam conforme a prop `variant`. Com a prop `onClose`, o alerta ganha um botão de fechar.
 
 ## Parte 4 – Reflexão
 
