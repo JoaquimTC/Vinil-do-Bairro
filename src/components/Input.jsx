@@ -2,9 +2,9 @@ import { useId } from 'react'
 import clsx from 'clsx'
 
 const sizes = {
-  sm: 'h-8 text-sm',
-  md: 'h-10 text-sm',
-  lg: 'h-12 text-base',
+  sm: 'h-9 text-sm',
+  md: 'h-12 text-base',
+  lg: 'h-14 text-lg',
 }
 
 export default function Input({
@@ -24,7 +24,7 @@ export default function Input({
   return (
     <div className={clsx('flex flex-col gap-1.5', className)}>
       {label && (
-        <label htmlFor={inputId} className="text-sm font-medium text-slate-700">
+        <label htmlFor={inputId} className="text-sm font-bold">
           {label}
         </label>
       )}
@@ -33,18 +33,16 @@ export default function Input({
         aria-invalid={Boolean(error)}
         aria-describedby={message ? messageId : undefined}
         className={clsx(
-          'w-full rounded-lg border bg-white px-3 text-slate-900 placeholder:text-slate-400 transition-colors',
-          'focus:outline-none focus:ring-2',
-          'disabled:cursor-not-allowed disabled:bg-slate-100',
-          error
-            ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
-            : 'border-slate-300 focus:border-blue-500 focus:ring-blue-200',
+          'w-full rounded-xl border-2 border-tinta bg-white px-4 font-medium placeholder:text-tinta/40',
+          'focus:outline-none motion-safe:transition-shadow',
+          'disabled:cursor-not-allowed disabled:border-dashed disabled:bg-lilas',
+          error ? 'bg-tomate/10 shadow-[4px_4px_0_0_#F2412C]' : 'focus:shadow-duro-cobalto',
           sizes[size],
         )}
         {...props}
       />
       {message && (
-        <p id={messageId} className={clsx('text-xs', error ? 'text-red-600' : 'text-slate-500')}>
+        <p id={messageId} className={clsx('text-sm', error ? 'font-bold text-tomate' : 'text-tinta/60')}>
           {message}
         </p>
       )}
